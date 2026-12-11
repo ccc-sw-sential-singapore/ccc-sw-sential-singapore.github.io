@@ -82,7 +82,7 @@ const revealEls=[...document.querySelectorAll('.reveal')];revealEls.forEach((e,i
 function animateNumber(e){if(reduce())return;const total=Number(e.dataset.count);if(!Number.isFinite(total))return;const start=performance.now(),pre=e.dataset.prefix||'',suf=e.dataset.suffix||'';function frame(t){const f=clamp((t-start)/1300,0,1);e.textContent=pre+Math.round(total*(1-Math.pow(1-f,3)))+suf;if(f<1)requestAnimationFrame(frame);}requestAnimationFrame(frame);}
 if('IntersectionObserver'in window&&!reduce()){const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');obs.unobserve(e.target);}}),{rootMargin:'0px 0px -6% 0px',threshold:0});revealEls.forEach(e=>obs.observe(e));const nums=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){animateNumber(e.target);nums.unobserve(e.target);}}),{threshold:.2});document.querySelectorAll('[data-count]').forEach(e=>nums.observe(e));}else revealEls.forEach(e=>e.classList.add('seen'));
 let tick=false;const journey=$('journey'),path=$('routepath'),route=journey.querySelector('.route'),plane=$('plane'),steps=[...journey.querySelectorAll('.step')],photoBlocks=[...document.querySelectorAll('.card-photo')].filter(b=>!b.closest('.cover'));
-// Gold celebration when the PASS step reaches the journey's scroll focus.
+// Pastel confetti when the PASS step reaches the journey's scroll focus.
 const passStep=steps.find(s=>s.querySelector('.step-top b')?.textContent.trim()==='PASS');
 let passArmed=true;
 function celebratePass(rect){
@@ -92,12 +92,12 @@ function celebratePass(rect){
  Object.assign(layer.style,{position:'fixed',inset:'0',overflow:'hidden',pointerEvents:'none',zIndex:'60'});
  document.body.append(layer);
  const x=clamp(rect.left+rect.width*.5,36,innerWidth-36),y=clamp(rect.top+rect.height*.32,80,innerHeight-50);
- const gold=['#b58b3d','#d2a652','#e9c779','#f7e2a7','#a77b2d'];
- for(let i=0;i<38;i++){
+ const pastel=['#d6b66a','#f1dca0','#e8b9b4','#d7bfe7','#b6d5ca','#b9d3e9','#f2c9a9','#d8e2aa'];
+ for(let i=0;i<44;i++){
   const piece=document.createElement('i'),angle=(-Math.PI*.96+Math.random()*Math.PI*.92),speed=75+Math.random()*165;
   const dx=Math.cos(angle)*speed,dy=Math.sin(angle)*speed,spin=180+Math.random()*540;
-  const w=3+Math.random()*4,h=6+Math.random()*7;
-  Object.assign(piece.style,{position:'absolute',left:x+'px',top:y+'px',width:w+'px',height:h+'px',background:gold[i%gold.length],borderRadius:i%6===0?'50%':'1px',boxShadow:i%7===0?'0 0 4px #e9c77988':'none',willChange:'transform, opacity'});
+  const w=7+Math.random()*7,h=11+Math.random()*10;
+  Object.assign(piece.style,{position:'absolute',left:x+'px',top:y+'px',width:w+'px',height:h+'px',background:pastel[i%pastel.length],borderRadius:i%6===0?'50%':'1px',boxShadow:i%7===0?'0 0 5px #f3deb09c':'none',willChange:'transform, opacity'});
   layer.append(piece);
   piece.animate([{transform:'translate3d(0,0,0) rotate(0deg) scale(.35)',opacity:0},{offset:.13,transform:'translate3d('+dx*.38+'px,'+dy*.45+'px,0) rotate('+spin*.2+'deg) scale(1)',opacity:1},{offset:.48,transform:'translate3d('+dx*.8+'px,'+dy+'px,0) rotate('+spin*.55+'deg)',opacity:1},{transform:'translate3d('+dx+'px,'+(dy+175)+'px,0) rotate('+spin+'deg) scale(.75)',opacity:0}],{duration:850+Math.random()*350,easing:'cubic-bezier(.15,.65,.3,1)',delay:Math.random()*70,fill:'both'});
  }
