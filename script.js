@@ -83,48 +83,31 @@ const revealEls=[...document.querySelectorAll('.reveal')];revealEls.forEach((e,i
 function animateNumber(e){if(reduce())return;const total=Number(e.dataset.count);if(!Number.isFinite(total))return;const start=performance.now(),pre=e.dataset.prefix||'',suf=e.dataset.suffix||'';function frame(t){const f=clamp((t-start)/1300,0,1);e.textContent=pre+Math.round(total*(1-Math.pow(1-f,3)))+suf;if(f<1)requestAnimationFrame(frame);}requestAnimationFrame(frame);}
 if('IntersectionObserver'in window&&!reduce()){const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');obs.unobserve(e.target);}}),{rootMargin:'0px 0px -6% 0px',threshold:0});revealEls.forEach(e=>obs.observe(e));const nums=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){animateNumber(e.target);nums.unobserve(e.target);}}),{threshold:.2});document.querySelectorAll('[data-count]').forEach(e=>nums.observe(e));}else revealEls.forEach(e=>e.classList.add('seen'));
 let tick=false;const journey=$('journey'),path=$('routepath'),route=journey.querySelector('.route'),plane=$('plane'),steps=[...journey.querySelectorAll('.step')],photoBlocks=[...document.querySelectorAll('.card-photo')].filter(b=>!b.closest('.cover'));
-// Gold celebration when the PASS step reaches the journey's scroll focus.
+// E8: reveal a softly gilded background inside the PASS card as it enters the viewport.
 const passStep=steps.find(s=>s.querySelector('.step-top b')?.textContent.trim()==='PASS');
-let passArmed=true;
-function celebratePass(rect){
- if(reduce()||!Element.prototype.animate)return;
- const layer=document.createElement('div');
- layer.setAttribute('aria-hidden','true');
- Object.assign(layer.style,{position:'fixed',inset:'0',overflow:'hidden',pointerEvents:'none',zIndex:'60'});
- document.body.append(layer);
- const x=clamp(rect.left+rect.width*.5,36,innerWidth-36),y=clamp(rect.top+rect.height*.32,80,innerHeight-50);
- const gold=['#b7a38b','#a85e4a','#d8e0d1'];
- for(let i=0;i<38;i++){
-  const piece=document.createElement('i'),angle=(-Math.PI*.96+Math.random()*Math.PI*.92),speed=75+Math.random()*165;
-  const dx=Math.cos(angle)*speed,dy=Math.sin(angle)*speed,spin=180+Math.random()*540;
-  const w=3+Math.random()*4,h=6+Math.random()*7;
-  Object.assign(piece.style,{position:'absolute',left:x+'px',top:y+'px',width:w+'px',height:h+'px',background:gold[i%gold.length],borderRadius:i%6===0?'50%':'1px',boxShadow:i%7===0?'0 0 4px #b7a38b55':'none',willChange:'transform, opacity'});
-  layer.append(piece);
-  piece.animate([{transform:'translate3d(0,0,0) rotate(0deg) scale(.35)',opacity:0},{offset:.13,transform:'translate3d('+dx*.38+'px,'+dy*.45+'px,0) rotate('+spin*.2+'deg) scale(1)',opacity:1},{offset:.48,transform:'translate3d('+dx*.8+'px,'+dy+'px,0) rotate('+spin*.55+'deg)',opacity:1},{transform:'translate3d('+dx+'px,'+(dy+175)+'px,0) rotate('+spin+'deg) scale(.75)',opacity:0}],{duration:850+Math.random()*350,easing:'cubic-bezier(.15,.65,.3,1)',delay:Math.random()*70,fill:'both'});
+function checkPassGold(vh){
+ if(!passStep||reduce())return;
+ const r=passStep.getBoundingClientRect();
+ if(r.bottom<=0||r.top>=vh){passStep.classList.remove('e8-run');return;}
+ if(r.top<=vh*.88&&r.bottom>=vh*.12&&!passStep.classList.contains('e8-run')){
+  passStep.classList.add('seen','e8-run');
  }
- window.setTimeout(()=>layer.remove(),1380);
 }
-function checkPass(near,vh){
- if(!passStep)return;
- const r=passStep.getBoundingClientRect(),line=vh*.52;
- if(r.top>line+55)passArmed=true;
- if(passArmed&&steps[near]===passStep&&r.top<=line&&r.bottom>=line){passArmed=false;celebratePass(r);}
-}
-// E8: activate after the welcome block is comfortably on screen; reset only when fully out of view.
-const arrivalE8=document.querySelector('#steps .arrival');
-if(arrivalE8)arrivalE8.classList.add('e8-ready');
-function checkArrivalE8(vh){
- if(!arrivalE8||reduce())return;
- const r=arrivalE8.getBoundingClientRect();
- if(r.bottom<=0||r.top>=vh){arrivalE8.classList.remove('e8-run');return;}
- if(r.top<=vh*.68&&r.bottom>=vh*.18&&!arrivalE8.classList.contains('e8-run')){
-  arrivalE8.classList.add('seen','e8-run');
+// E4: split reveal from the center vertically once the arrival heading is comfortably visible.
+const arrivalE4=document.querySelector('#steps .arrival');
+if(arrivalE4)arrivalE4.classList.add('e4-ready');
+function checkArrivalE4(vh){
+ if(!arrivalE4||reduce())return;
+ const r=arrivalE4.getBoundingClientRect();
+ if(r.bottom<=0||r.top>=vh){arrivalE4.classList.remove('e4-run');return;}
+ if(r.top<=vh*.68&&r.bottom>=vh*.18&&!arrivalE4.classList.contains('e4-run')){
+  arrivalE4.classList.add('seen','e4-run');
  }
 }
 function onScroll(){tick=false;const h=document.documentElement;const vh=innerHeight;$('progress').style.width=(h.scrollHeight>h.clientHeight?h.scrollTop/(h.scrollHeight-h.clientHeight)*100:0)+'%';
  const rect=journey.getBoundingClientRect(),p=clamp((vh*.55-rect.top)/rect.height,0,1),length=path.getTotalLength(),pt=path.getPointAtLength(p*length),ahead=path.getPointAtLength(clamp(p*length+3,0,length)),behind=path.getPointAtLength(clamp(p*length-3,0,length)),r=route.getBoundingClientRect();
  if(!reduce()){const x=r.left-rect.left+pt.x/230*r.width, y=pt.y/700*r.height;plane.style.transform='translate(-50%,-50%)';plane.style.left=x+'px';plane.style.top=y+'px';plane.style.setProperty('--angle',(Math.atan2((ahead.y-behind.y)*r.height/700,(ahead.x-behind.x)*r.width/230)*180/Math.PI+90)+'deg');}
- let near=0,dist=Infinity;steps.forEach((s,i)=>{const r=s.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-vh*.52);if(d<dist){dist=d;near=i;}});steps.forEach((s,i)=>s.classList.toggle('active',i===near));checkPass(near,vh);checkArrivalE8(vh);
+ let near=0,dist=Infinity;steps.forEach((s,i)=>{const r=s.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-vh*.52);if(d<dist){dist=d;near=i;}});steps.forEach((s,i)=>s.classList.toggle('active',i===near));checkPassGold(vh);checkArrivalE4(vh);
  if(!reduce())photoBlocks.forEach(b=>{const rect=b.getBoundingClientRect(),p=clamp((vh-rect.top)/(vh+rect.height),0,1);b.style.setProperty('--zoom',String(1.03+p*.12));});
 }
 function requestScroll(){if(!tick){tick=true;requestAnimationFrame(onScroll);}}window.addEventListener('scroll',requestScroll,{passive:true});window.addEventListener('resize',requestScroll,{passive:true});onScroll();

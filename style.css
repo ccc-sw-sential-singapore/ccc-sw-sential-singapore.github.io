@@ -168,17 +168,18 @@ footer{padding-bottom:85px}
 .sales-back-label>b{font-size:15px;font-weight:700;letter-spacing:.01em}
 .sales-back-label>small{font-size:12px;color:var(--muted)}
 .sales-back>strong{font-size:clamp(40px,6vw,62px);font-weight:850;line-height:1;letter-spacing:-.07em;color:var(--ink);white-space:nowrap}
-.line-contact .line-tab{display:flex;align-items:center;justify-content:center;gap:10px;writing-mode:vertical-rl;transform:rotate(180deg);color:#51463b;font-family:var(--serif);font-size:15px;font-style:italic;font-weight:400;letter-spacing:.05em;line-height:1;white-space:nowrap;margin-right:3px}.line-contact .line-tab span{font-family:var(--sans);font-style:normal;font-size:11px;font-weight:400;letter-spacing:0;color:var(--accent);transform:rotate(180deg)}
+.line-contact .line-tab{display:flex;align-items:center;justify-content:center;gap:10px;writing-mode:vertical-rl;transform:rotate(180deg);color:#51463b;font-family:var(--serif);font-size:15px;font-style:italic;font-weight:600;letter-spacing:.05em;line-height:1;white-space:nowrap;margin-right:3px}.line-contact .line-tab span{font-family:var(--sans);font-style:normal;font-size:15px;font-weight:900;letter-spacing:0;color:var(--accent);line-height:1;writing-mode:horizontal-tb;transform:rotate(180deg)}
 @media(max-width:600px){.sales-back{margin-bottom:25px;padding:16px 0}.sales-back-label>b{font-size:14px}.sales-back-label>small{font-size:11px}.sales-back>strong{font-size:clamp(38px,11vw,56px)}}
 
-/* E8 — REVEAL × GOLD. Trigger at the journey's visible focus, not its first glimpse. */
+/* E8 — REVEAL × GOLD within the PASS card; E4 — SPLIT REVEAL at arrival. */
+.pass-gold{isolation:isolate}
 @media(prefers-reduced-motion:no-preference){
-  .arrival.e8-ready strong{width:fit-content;max-width:100%;margin-inline:auto}
-  .arrival.e8-ready:not(.e8-run) strong{opacity:0;transform:translateY(24px);clip-path:inset(100% -12px -8px)}
-  .arrival.e8-run strong{animation:arrival-rise 1.4s cubic-bezier(.16,.7,.2,1) both}
-  @keyframes arrival-rise{from{opacity:0;transform:translateY(24px);clip-path:inset(100% -12px -8px)}to{opacity:1;transform:translateY(0);clip-path:inset(0 -12px -8px)}}
-  @supports ((background-clip:text) or (-webkit-background-clip:text)){
-    .arrival.e8-run strong{color:transparent;-webkit-text-fill-color:transparent;background-image:linear-gradient(90deg,var(--ink) 0%,var(--ink) 34%,#a58b66 42%,#eadbb9 50%,#b7a38b 58%,var(--ink) 66%,var(--ink) 100%);background-size:300% 100%;background-position:100% 0;background-clip:text;-webkit-background-clip:text;animation:arrival-rise 1.4s cubic-bezier(.16,.7,.2,1) both,arrival-gold 1.7s ease-in-out 1.13s both}
-    @keyframes arrival-gold{from{background-position:100% 0}to{background-position:0% 0}}
-  }
+  .pass-gold::before{content:"";pointer-events:none;position:absolute;inset:1px;border-radius:inherit;z-index:-1;opacity:0;background-image:linear-gradient(90deg,#faf4e8 0%,#faf4e8 34%,#e1d0b4 42%,#f4e7ce 50%,#dcc6a4 58%,#faf4e8 66%,#faf4e8 100%);background-size:300% 100%;background-position:100% 0;clip-path:inset(100% 0 0 0)}
+  .pass-gold.e8-run::before{animation:pass-gold-reveal 1.4s cubic-bezier(.16,.7,.2,1) both,pass-gold-glint 1.7s ease-in-out 1.13s both}
+  @keyframes pass-gold-reveal{from{opacity:0;clip-path:inset(100% 0 0 0)}to{opacity:1;clip-path:inset(0)}}
+  @keyframes pass-gold-glint{from{background-position:100% 0}to{background-position:0% 0}}
+  .arrival.e4-ready strong{width:fit-content;max-width:100%;margin-inline:auto}
+  .arrival.e4-ready:not(.e4-run) strong{opacity:0;clip-path:inset(48% -12px 48% -12px);transform:scale(.98)}
+  .arrival.e4-run strong{animation:arrival-center-open 1.7s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes arrival-center-open{from{opacity:0;clip-path:inset(48% -12px 48% -12px);transform:scale(.98)}to{opacity:1;clip-path:inset(0 -12px -8px -12px);transform:scale(1)}}
 }
