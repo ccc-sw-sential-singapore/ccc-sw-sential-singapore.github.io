@@ -159,3 +159,14 @@
 #sumBar.visible~.line-contact{bottom:calc(96px + env(safe-area-inset-bottom))}
 footer{padding-bottom:85px}
 @media(max-width:800px){.final-note{padding:18px}.line-contact{right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}footer{padding-bottom:75px}}
+
+/* Approved pale champagne editorial sales back and original Merlion contact artwork. */
+.pay-examples{margin-bottom:18px}
+.sales-back{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 12px;margin:0 0 36px;background:linear-gradient(90deg,#eae5d8,#f8f7f4 100%);border-block:1px solid #c5bba6}
+.sales-back-label{display:flex;flex-direction:column;gap:3px;min-width:0}
+.sales-back-label>span{font-size:10px;letter-spacing:.15em;color:var(--muted);font-weight:600}
+.sales-back-label>b{font-size:15px;font-weight:700}
+.sales-back-label>small{font-size:12px;color:var(--muted)}
+.sales-back>strong{font-size:clamp(40px,6vw,62px);font-weight:850;line-height:1;letter-spacing:-.07em;color:var(--ink);white-space:nowrap}
+.line-contact .line-art{width:100%;height:100%;display:block;border-radius:4px;overflow:hidden}
+@media(max-width:600px){.sales-back{margin-bottom:25px;padding:16px 10px}.sales-back-label>b{font-size:14px}.sales-back-label>small{font-size:11px}.sales-back>strong{font-size:clamp(38px,11vw,56px)}}

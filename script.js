@@ -60,18 +60,19 @@ function showPlace(key){const index=places.findIndex(p=>p.key===key);if(index>=0
 document.querySelectorAll('[data-pin]').forEach(b=>b.onclick=()=>showPlace(b.dataset.pin));tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>showPlace(b.dataset.placeTab));
 const daily=[200,205,210,230,250,300,350,400,450,500,550,600];
 daily.forEach(x=>{const o=document.createElement('option');o.value=x;o.textContent='S$'+x;$('daily').append(o)});
-const calcIds=['daily','days','noms','hours','drinks','dates','group','bottle'],defaults=[200,26,15,1,20,5,2,0],RATE=125.84;
+const calcIds=['daily','days','noms','hours','drinks','dates','group','sales','bottle'],defaults=[200,26,15,1,20,5,2,0,0],RATE=125.84;
 const fmt=n=>n.toLocaleString('en-SG',{maximumFractionDigits:2}),sgd=n=>'S$'+fmt(n),jpy=n=>'約 ¥'+Math.round(n*RATE).toLocaleString('ja-JP');
-function val(id){const el=$(id);let n=Number(el.value);if(!Number.isFinite(n))n=0;n=clamp(n,0,el.max?Number(el.max):Infinity);return ['hours','bottle'].includes(id)?n:Math.floor(n);}
-function calcParts(v){return [v.daily*v.days,v.noms*v.hours*15,Math.floor(v.noms/15)*50,v.drinks*10,v.dates*30,Math.floor(v.dates/5)*50,Math.min(v.dates,v.group)*10,v.bottle];}
+function val(id){const el=$(id);let n=Number(el.value);if(!Number.isFinite(n))n=0;n=clamp(n,0,el.max?Number(el.max):Infinity);return ['hours','sales','bottle'].includes(id)?n:Math.floor(n);}
+function calcParts(v){return [v.daily*v.days,v.noms*v.hours*15,Math.floor(v.noms/15)*50,v.drinks*10,v.dates*30,Math.floor(v.dates/5)*50,Math.min(v.dates,v.group)*10,Math.floor(v.sales/10000)*500,v.bottle];}
 let rendered=0,animation=0,first=true;
 function countSum(total){cancelAnimationFrame(animation);const from=rendered;const start=performance.now();function draw(t){const f=reduce()||first?1:clamp((t-start)/420,0,1);rendered=from+(total-from)*(1-Math.pow(1-f,3));$('barTotal').textContent=sgd(Math.round(rendered*100)/100);$('barYen').textContent=jpy(rendered);if(f<1)animation=requestAnimationFrame(draw);}if(reduce()||first){rendered=total;$('barTotal').textContent=sgd(total);$('barYen').textContent=jpy(total);}else animation=requestAnimationFrame(draw);first=false;}
-const rowLabels=['基本日給','本指名バック','本指名ボーナス','ドリンクバック','同伴バック','同伴ボーナス','系列店同伴バック','ボトルバック（見込み）'];
+const rowLabels=['基本日給','本指名バック','本指名ボーナス','ドリンクバック','同伴バック','同伴ボーナス','系列店同伴バック','売上バック','ボトルバック（見込み）'];
 function bonusStatus(el,n,threshold,amt,name){const achieved=amt>0;el.classList.toggle('earned',achieved);el.innerHTML='';const left=document.createElement('span');left.textContent=(achieved?'✓ ':'')+Math.floor(n/threshold)+'回加算（'+n+(threshold===15?'本':'回')+'）';left.setAttribute('aria-label',name+' '+Math.floor(n/threshold)+'回加算');const right=document.createElement('b');right.textContent='+'+sgd(amt);el.append(left,right);}
 function calculate(){const dates=val('dates');$('group').max=dates;if(Number($('group').value)>dates)$('group').value=dates;
  const v=Object.fromEntries(calcIds.map(id=>[id,val(id)])),parts=calcParts(v),total=Math.round(parts.reduce((a,b)=>a+b,0)*100)/100;
  bonusStatus($('regularStatus'),v.noms,15,parts[2],'本指名ボーナス');bonusStatus($('dateStatus'),v.dates,5,parts[5],'同伴ボーナス');
- $('total').textContent=sgd(total);$('yen').textContent=jpy(total);$('tableTotal').textContent=sgd(total);$('breakdown').replaceChildren(...parts.map((amount,i)=>{const row=document.createElement('tr');if(([2,5,6].includes(i))&&amount>0)row.className='earned-row';const l=document.createElement('th');l.scope='row';l.textContent=rowLabels[i]+([2,5,6].includes(i)&&amount>0?' ✓':'');const b=document.createElement('td');b.textContent=sgd(amount);row.append(l,b);return row;}));countSum(total);}
+ const salesStatus=$('salesStatus'),salesCount=Math.floor(v.sales/10000);salesStatus.classList.toggle('earned',parts[7]>0);const salesLabel=document.createElement('span');salesLabel.textContent=(salesCount?'✓ ':'')+salesCount+'回加算（'+sgd(v.sales)+'）';const salesAmount=document.createElement('b');salesAmount.textContent='+'+sgd(parts[7]);salesStatus.replaceChildren(salesLabel,salesAmount);
+ $('total').textContent=sgd(total);$('yen').textContent=jpy(total);$('tableTotal').textContent=sgd(total);$('breakdown').replaceChildren(...parts.map((amount,i)=>{const row=document.createElement('tr');if(([2,5,6,7].includes(i))&&amount>0)row.className='earned-row';const l=document.createElement('th');l.scope='row';l.textContent=rowLabels[i]+([2,5,6,7].includes(i)&&amount>0?' ✓':'');const b=document.createElement('td');b.textContent=sgd(amount);row.append(l,b);return row;}));countSum(total);}
 calcIds.forEach(id=>{$(id).addEventListener('input',calculate);$(id).addEventListener('change',()=>{if(id!=='daily')$(id).value=val(id);calculate();});});$('calc').addEventListener('submit',e=>e.preventDefault());$('reset').onclick=()=>{calcIds.forEach((id,i)=>$(id).value=defaults[i]);calculate();};calculate();
 $('sumJump').onclick=()=>{$('result').scrollIntoView({block:'start',behavior:reduce()?'auto':'smooth'})};
 let barShown=false;
@@ -82,7 +83,7 @@ const revealEls=[...document.querySelectorAll('.reveal')];revealEls.forEach((e,i
 function animateNumber(e){if(reduce())return;const total=Number(e.dataset.count);if(!Number.isFinite(total))return;const start=performance.now(),pre=e.dataset.prefix||'',suf=e.dataset.suffix||'';function frame(t){const f=clamp((t-start)/1300,0,1);e.textContent=pre+Math.round(total*(1-Math.pow(1-f,3)))+suf;if(f<1)requestAnimationFrame(frame);}requestAnimationFrame(frame);}
 if('IntersectionObserver'in window&&!reduce()){const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');obs.unobserve(e.target);}}),{rootMargin:'0px 0px -6% 0px',threshold:0});revealEls.forEach(e=>obs.observe(e));const nums=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){animateNumber(e.target);nums.unobserve(e.target);}}),{threshold:.2});document.querySelectorAll('[data-count]').forEach(e=>nums.observe(e));}else revealEls.forEach(e=>e.classList.add('seen'));
 let tick=false;const journey=$('journey'),path=$('routepath'),route=journey.querySelector('.route'),plane=$('plane'),steps=[...journey.querySelectorAll('.step')],photoBlocks=[...document.querySelectorAll('.card-photo')].filter(b=>!b.closest('.cover'));
-// Soft champagne-gold confetti when the PASS step reaches the journey's scroll focus.
+// Gold celebration when the PASS step reaches the journey's scroll focus.
 const passStep=steps.find(s=>s.querySelector('.step-top b')?.textContent.trim()==='PASS');
 let passArmed=true;
 function celebratePass(rect){
@@ -92,23 +93,16 @@ function celebratePass(rect){
  Object.assign(layer.style,{position:'fixed',inset:'0',overflow:'hidden',pointerEvents:'none',zIndex:'60'});
  document.body.append(layer);
  const x=clamp(rect.left+rect.width*.5,36,innerWidth-36),y=clamp(rect.top+rect.height*.32,80,innerHeight-50);
- const gold=['linear-gradient(120deg,#9d8054,#d6c199 48%,#af9264)','linear-gradient(145deg,#c3a77a,#eee1c5 45%,#b49870)','linear-gradient(125deg,#ad9168,#dfcba8 55%,#bda47d)','linear-gradient(120deg,#c4ae8b,#e9dbc1 52%,#b79c73)','linear-gradient(145deg,#9e8865,#cfba93 54%,#b69c74)'];
- for(let i=0;i<34;i++){
-  const piece=document.createElement('i'),angle=-Math.PI*.94+Math.random()*Math.PI*.88,speed=65+Math.random()*118;
-  const dx=Math.cos(angle)*speed,dy=Math.sin(angle)*speed,spin=(Math.random()<.5?-1:1)*(65+Math.random()*190),drift=(Math.random()-.5)*45;
-  const w=7+Math.random()*7,h=11+Math.random()*10;
-  Object.assign(piece.style,{position:'absolute',left:x+'px',top:y+'px',width:w+'px',height:h+'px',background:gold[i%gold.length],borderRadius:i%9===0?'50%':'1px',willChange:'transform, opacity'});
+ const gold=['#b58b3d','#d2a652','#e9c779','#f7e2a7','#a77b2d'];
+ for(let i=0;i<38;i++){
+  const piece=document.createElement('i'),angle=(-Math.PI*.96+Math.random()*Math.PI*.92),speed=75+Math.random()*165;
+  const dx=Math.cos(angle)*speed,dy=Math.sin(angle)*speed,spin=180+Math.random()*540;
+  const w=3+Math.random()*4,h=6+Math.random()*7;
+  Object.assign(piece.style,{position:'absolute',left:x+'px',top:y+'px',width:w+'px',height:h+'px',background:gold[i%gold.length],borderRadius:i%6===0?'50%':'1px',boxShadow:i%7===0?'0 0 4px #e9c77988':'none',willChange:'transform, opacity'});
   layer.append(piece);
-  const tr=(px,py,rot,scale)=>'translate3d('+px+'px,'+py+'px,0) rotate('+rot+'deg) scale('+scale+')';
-  piece.animate([
-   {offset:0,transform:tr(0,0,0,.6),opacity:0,easing:'cubic-bezier(.18,.7,.35,1)'},
-   {offset:.16,transform:tr(dx*.62,dy*.7,spin*.12,1),opacity:.94,easing:'ease-out'},
-   {offset:.38,transform:tr(dx,dy,spin*.32,1),opacity:.9,easing:'ease-in-out'},
-   {offset:.68,transform:tr(dx+drift*.5,dy+65,spin*.63,.95),opacity:.85,easing:'ease-in-out'},
-   {offset:1,transform:tr(dx+drift,dy+200,spin,.82),opacity:0}
-  ],{duration:1850+Math.random()*680,delay:Math.random()*90,fill:'both'});
+  piece.animate([{transform:'translate3d(0,0,0) rotate(0deg) scale(.35)',opacity:0},{offset:.13,transform:'translate3d('+dx*.38+'px,'+dy*.45+'px,0) rotate('+spin*.2+'deg) scale(1)',opacity:1},{offset:.48,transform:'translate3d('+dx*.8+'px,'+dy+'px,0) rotate('+spin*.55+'deg)',opacity:1},{transform:'translate3d('+dx+'px,'+(dy+175)+'px,0) rotate('+spin+'deg) scale(.75)',opacity:0}],{duration:850+Math.random()*350,easing:'cubic-bezier(.15,.65,.3,1)',delay:Math.random()*70,fill:'both'});
  }
- window.setTimeout(()=>layer.remove(),2700);
+ window.setTimeout(()=>layer.remove(),1380);
 }
 function checkPass(near,vh){
  if(!passStep)return;
