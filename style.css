@@ -153,8 +153,8 @@
 .final-note p{color:#f0eee8}
 .line-icon{width:24px;height:24px;flex:0 0 auto}
 .line-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 23px}
-.line-contact{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));z-index:49;display:flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;color:var(--ink);background:var(--bg);border:1px solid #b7a38b;border-radius:6px;box-shadow:0 3px 12px #1b1b1910;text-decoration:none;transition:bottom .3s ease,background .2s ease;min-height:48px;font-family:var(--sans)}
-.line-contact:hover,.line-contact:focus-visible{background:#ece8df}
+.line-contact{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(11px + env(safe-area-inset-bottom));z-index:49;display:flex;align-items:center;justify-content:flex-end;width:auto;height:44px;min-height:44px;padding:0;color:var(--ink);background:transparent;border:0;border-radius:0;box-shadow:none;text-decoration:none;transition:bottom .3s ease;font-family:var(--sans)}
+.line-contact:hover .line-tab,.line-contact:focus-visible .line-tab{background:#eeeae4}
 .line-contact .line-icon{width:32px;height:32px}
 #sumBar.visible~.line-contact{bottom:calc(96px + env(safe-area-inset-bottom))}
 footer{padding-bottom:85px}
@@ -168,5 +168,5 @@ footer{padding-bottom:85px}
 .sales-back-label>b{font-size:15px;font-weight:700;letter-spacing:.01em}
 .sales-back-label>small{font-size:12px;color:var(--muted)}
 .sales-back>strong{font-size:clamp(40px,6vw,62px);font-weight:850;line-height:1;letter-spacing:-.07em;color:var(--ink);white-space:nowrap}
-.line-contact .line-art{width:100%;height:100%;display:block;border-radius:4px;overflow:hidden}
+.line-contact .line-tab{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;height:29px;padding:0 10px;min-width:68px;background:#f8f7f4f5;border-top:1px solid #b7a38b;border-bottom:1px solid #b7a38b;border-right:1px solid #b7a38b;border-left:2px solid var(--accent);color:var(--ink);font-size:11px;font-weight:800;letter-spacing:.12em;line-height:1;box-shadow:0 2px 7px #1b1b190a;white-space:nowrap}.line-contact .line-tab span{font-size:13px;font-weight:500;letter-spacing:0;color:var(--accent)}
 @media(max-width:600px){.sales-back{margin-bottom:25px;padding:16px 0}.sales-back-label>b{font-size:14px}.sales-back-label>small{font-size:11px}.sales-back>strong{font-size:clamp(38px,11vw,56px)}}
