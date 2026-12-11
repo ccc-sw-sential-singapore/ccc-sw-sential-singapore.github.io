@@ -111,7 +111,7 @@ function checkPass(near,vh){
  if(passArmed&&steps[near]===passStep&&r.top<=line&&r.bottom>=line){passArmed=false;celebratePass(r);}
 }
 // E8: activate after the welcome block is comfortably on screen; reset only when fully out of view.
-const arrivalE8=journey.querySelector('.arrival');
+const arrivalE8=document.querySelector('#steps .arrival');
 if(arrivalE8)arrivalE8.classList.add('e8-ready');
 function checkArrivalE8(vh){
  if(!arrivalE8||reduce())return;
