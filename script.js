@@ -110,10 +110,21 @@ function checkPass(near,vh){
  if(r.top>line+55)passArmed=true;
  if(passArmed&&steps[near]===passStep&&r.top<=line&&r.bottom>=line){passArmed=false;celebratePass(r);}
 }
+// E8: activate after the welcome block is comfortably on screen; reset only when fully out of view.
+const arrivalE8=journey.querySelector('.arrival');
+if(arrivalE8)arrivalE8.classList.add('e8-ready');
+function checkArrivalE8(vh){
+ if(!arrivalE8||reduce())return;
+ const r=arrivalE8.getBoundingClientRect();
+ if(r.bottom<=0||r.top>=vh){arrivalE8.classList.remove('e8-run');return;}
+ if(r.top<=vh*.68&&r.bottom>=vh*.18&&!arrivalE8.classList.contains('e8-run')){
+  arrivalE8.classList.add('seen','e8-run');
+ }
+}
 function onScroll(){tick=false;const h=document.documentElement;const vh=innerHeight;$('progress').style.width=(h.scrollHeight>h.clientHeight?h.scrollTop/(h.scrollHeight-h.clientHeight)*100:0)+'%';
  const rect=journey.getBoundingClientRect(),p=clamp((vh*.55-rect.top)/rect.height,0,1),length=path.getTotalLength(),pt=path.getPointAtLength(p*length),ahead=path.getPointAtLength(clamp(p*length+3,0,length)),behind=path.getPointAtLength(clamp(p*length-3,0,length)),r=route.getBoundingClientRect();
  if(!reduce()){const x=r.left-rect.left+pt.x/230*r.width, y=pt.y/700*r.height;plane.style.transform='translate(-50%,-50%)';plane.style.left=x+'px';plane.style.top=y+'px';plane.style.setProperty('--angle',(Math.atan2((ahead.y-behind.y)*r.height/700,(ahead.x-behind.x)*r.width/230)*180/Math.PI+90)+'deg');}
- let near=0,dist=Infinity;steps.forEach((s,i)=>{const r=s.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-vh*.52);if(d<dist){dist=d;near=i;}});steps.forEach((s,i)=>s.classList.toggle('active',i===near));checkPass(near,vh);
+ let near=0,dist=Infinity;steps.forEach((s,i)=>{const r=s.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-vh*.52);if(d<dist){dist=d;near=i;}});steps.forEach((s,i)=>s.classList.toggle('active',i===near));checkPass(near,vh);checkArrivalE8(vh);
  if(!reduce())photoBlocks.forEach(b=>{const rect=b.getBoundingClientRect(),p=clamp((vh-rect.top)/(vh+rect.height),0,1);b.style.setProperty('--zoom',String(1.03+p*.12));});
 }
 function requestScroll(){if(!tick){tick=true;requestAnimationFrame(onScroll);}}window.addEventListener('scroll',requestScroll,{passive:true});window.addEventListener('resize',requestScroll,{passive:true});onScroll();
