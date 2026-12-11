@@ -93,12 +93,12 @@ function celebratePass(rect){
  Object.assign(layer.style,{position:'fixed',inset:'0',overflow:'hidden',pointerEvents:'none',zIndex:'60'});
  document.body.append(layer);
  const x=clamp(rect.left+rect.width*.5,36,innerWidth-36),y=clamp(rect.top+rect.height*.32,80,innerHeight-50);
- const gold=['#b58b3d','#d2a652','#e9c779','#f7e2a7','#a77b2d'];
+ const gold=['#b7a38b','#a85e4a','#d8e0d1'];
  for(let i=0;i<38;i++){
   const piece=document.createElement('i'),angle=(-Math.PI*.96+Math.random()*Math.PI*.92),speed=75+Math.random()*165;
   const dx=Math.cos(angle)*speed,dy=Math.sin(angle)*speed,spin=180+Math.random()*540;
   const w=3+Math.random()*4,h=6+Math.random()*7;
-  Object.assign(piece.style,{position:'absolute',left:x+'px',top:y+'px',width:w+'px',height:h+'px',background:gold[i%gold.length],borderRadius:i%6===0?'50%':'1px',boxShadow:i%7===0?'0 0 4px #e9c77988':'none',willChange:'transform, opacity'});
+  Object.assign(piece.style,{position:'absolute',left:x+'px',top:y+'px',width:w+'px',height:h+'px',background:gold[i%gold.length],borderRadius:i%6===0?'50%':'1px',boxShadow:i%7===0?'0 0 4px #b7a38b55':'none',willChange:'transform, opacity'});
   layer.append(piece);
   piece.animate([{transform:'translate3d(0,0,0) rotate(0deg) scale(.35)',opacity:0},{offset:.13,transform:'translate3d('+dx*.38+'px,'+dy*.45+'px,0) rotate('+spin*.2+'deg) scale(1)',opacity:1},{offset:.48,transform:'translate3d('+dx*.8+'px,'+dy+'px,0) rotate('+spin*.55+'deg)',opacity:1},{transform:'translate3d('+dx+'px,'+(dy+175)+'px,0) rotate('+spin+'deg) scale(.75)',opacity:0}],{duration:850+Math.random()*350,easing:'cubic-bezier(.15,.65,.3,1)',delay:Math.random()*70,fill:'both'});
  }
