@@ -89,7 +89,7 @@ function checkPassGold(vh){
  if(!passStep||reduce())return;
  const r=passStep.getBoundingClientRect();
  if(r.bottom<=0||r.top>=vh){passStep.classList.remove('e8-run');return;}
- if(r.top<=vh*.88&&r.bottom>=vh*.12&&!passStep.classList.contains('e8-run')){
+ if(r.top<=vh*.95&&r.bottom>=vh*.08&&!passStep.classList.contains('e8-run')){
   passStep.classList.add('seen','e8-run');
  }
 }

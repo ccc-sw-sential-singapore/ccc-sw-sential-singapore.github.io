@@ -153,7 +153,7 @@
 .final-note p{color:#f0eee8}
 .line-icon{width:24px;height:24px;flex:0 0 auto}
 .line-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 23px}
-.line-contact{position:fixed;right:env(safe-area-inset-right,0px);top:54%;bottom:auto;transform:translateY(-50%);z-index:49;display:flex;align-items:center;justify-content:center;width:29px;height:96px;min-height:0;padding:0;color:var(--ink);background:transparent;border:0;border-left:1px solid #6c6358;border-radius:0;box-shadow:none;text-decoration:none;font-family:var(--serif);transition:background .2s ease}.line-contact::after{content:"";position:absolute;right:4px;top:5px;bottom:5px;width:1px;background:#b7a38b;pointer-events:none}
+.line-contact{position:fixed;right:env(safe-area-inset-right,0px);top:clamp(96px,14vh,145px);bottom:auto;transform:none;z-index:49;display:flex;align-items:center;justify-content:center;width:29px;height:96px;min-height:0;padding:0;color:var(--ink);background:transparent;border:0;border-left:1px solid #6c6358;border-radius:0;box-shadow:none;text-decoration:none;font-family:var(--serif);transition:background .2s ease}.line-contact::after{content:"";position:absolute;right:4px;top:5px;bottom:5px;width:1px;background:#b7a38b;pointer-events:none}
 .line-contact:hover,.line-contact:focus-visible{background:transparent}.line-contact:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
 .line-contact .line-icon{width:32px;height:32px}
 #sumBar.visible~.line-contact{bottom:auto}
@@ -175,7 +175,7 @@ footer{padding-bottom:85px}
 .pass-gold{isolation:isolate}
 @media(prefers-reduced-motion:no-preference){
   .pass-gold::before{content:"";pointer-events:none;position:absolute;inset:1px;border-radius:inherit;z-index:-1;opacity:0;background-image:linear-gradient(90deg,#faf4e8 0%,#faf4e8 34%,#e1d0b4 42%,#f4e7ce 50%,#dcc6a4 58%,#faf4e8 66%,#faf4e8 100%);background-size:300% 100%;background-position:100% 0;clip-path:inset(100% 0 0 0)}
-  .pass-gold.e8-run::before{animation:pass-gold-reveal 1.4s cubic-bezier(.16,.7,.2,1) both,pass-gold-glint 1.7s ease-in-out 1.13s both}
+  .pass-gold.e8-run::before{animation:pass-gold-reveal 1.4s cubic-bezier(.16,.7,.2,1) both,pass-gold-glint 1.7s ease-in-out .18s both}
   @keyframes pass-gold-reveal{from{opacity:0;clip-path:inset(100% 0 0 0)}to{opacity:1;clip-path:inset(0)}}
   @keyframes pass-gold-glint{from{background-position:100% 0}to{background-position:0% 0}}
   .arrival.e4-ready strong{width:fit-content;max-width:100%;margin-inline:auto}
