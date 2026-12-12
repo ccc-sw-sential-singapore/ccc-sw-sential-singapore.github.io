@@ -200,3 +200,33 @@ footer{padding-bottom:85px}
 
 /* Keep selected mobile copy endings intact without reducing the text size. */
 @media(max-width:800px){.copy-phrase{display:inline-block;white-space:nowrap;max-width:100%;vertical-align:baseline}}
+
+/* Editorial B — larger fashion-magazine titles, original fonts and palette. */
+.hero-title{container-type:inline-size;line-height:.83;letter-spacing:-.085em}
+.hero-title>span,.hero-title>i{white-space:nowrap;font-size:clamp(70px,12.2vw,182px);font-size:min(clamp(70px,12.2vw,182px),18.6cqw)}
+.hero-title>i{font-size:clamp(76px,13.1vw,194px);font-size:min(clamp(76px,13.1vw,194px),20cqw);margin-left:0;text-align:right;letter-spacing:-.075em}
+.heading h2{container-type:inline-size;min-width:0;line-height:.83;letter-spacing:-.085em;--editorial-size:clamp(68px,10.35vw,160px);--editorial-emphasis:clamp(72px,10.85vw,168px)}
+.heading h2 .headline-line{display:block;white-space:nowrap;line-height:inherit;font-size:var(--editorial-size);font-size:min(var(--editorial-size),var(--headline-fit,31cqw))}
+.heading h2 i.headline-line{font-size:var(--editorial-emphasis);font-size:min(var(--editorial-emphasis),var(--italics-fit,24cqw));letter-spacing:-.075em}
+#steps .heading h2{--italics-fit:25cqw}
+#clubs .heading h2{--italics-fit:25cqw}
+#pay .heading h2{--italics-fit:22.2cqw}
+#sim .heading h2{--editorial-emphasis:clamp(47px,8.1vw,126px);--italics-fit:15.2cqw;line-height:.87}
+#area .heading h2{--editorial-emphasis:clamp(47px,8.1vw,130px);--italics-fit:14.3cqw;line-height:.85}
+#home .heading h2{--editorial-size:clamp(60px,11vw,156px);--editorial-emphasis:clamp(64px,11.2vw,158px);--italics-fit:20cqw;line-height:.91}
+#guide .heading h2{--headline-fit:24cqw;--italics-fit:25cqw}
+.hero-copy h1{container-type:inline-size;font-size:clamp(27px,3.7vw,50px);line-height:1.45}
+.hero-copy h1 .title-phrase{white-space:nowrap;display:inline-block;font-size:min(clamp(27px,3.7vw,50px),9.65cqw)}
+@media(max-width:800px){
+ .hero-title>span{font-size:clamp(59px,15.8vw,124px);font-size:min(clamp(59px,15.8vw,124px),18.6cqw)}
+ .hero-title>i{font-size:clamp(63px,16.7vw,132px);font-size:min(clamp(63px,16.7vw,132px),20cqw)}
+ .heading h2{--editorial-size:clamp(66px,14.5vw,116px);--editorial-emphasis:clamp(70px,15vw,122px)}
+ #sim .heading h2,#area .heading h2{--editorial-emphasis:clamp(47px,12.3vw,92px)}
+ #home .heading h2{--editorial-size:clamp(60px,14vw,108px);--editorial-emphasis:clamp(63px,14.8vw,116px)}
+ .hero-copy h1{font-size:clamp(29px,8.3vw,33px)}
+ .hero-copy h1 .title-phrase{font-size:min(clamp(29px,8.3vw,33px),9.65cqw)}
+}
+
+@media(min-width:801px){
+ #sim .heading,#area .heading,#home .heading{grid-template-columns:minmax(0,1.25fr) minmax(0,.68fr)}
+}
