@@ -249,7 +249,10 @@ footer{padding-bottom:85px}
 .line-contact .line-arrow svg{overflow:visible;flex:none}
 @media(prefers-reduced-motion:no-preference){
  .line-contact .line-arrow .line-tap{animation:line-signature-tap 3s ease-in-out .4s infinite both}
- .line-contact .line-arrow svg{animation:line-signature-nudge 3s ease-in-out .65s infinite}
+ .line-contact .line-arrow svg{animation:line-signature-nudge 1s ease-in-out infinite}
  @keyframes line-signature-tap{0%,12%,90%,100%{visibility:hidden;opacity:0;transform:translateX(5px)}30%,65%{visibility:visible;opacity:1;transform:translateX(0)}}
  @keyframes line-signature-nudge{0%,15%,66%,100%{transform:translateY(0)}33%,44%{transform:translateY(4px)}}
 }
+
+/* No smooth scroll or scroll anchoring while a normal entry is reset. */
+html.initial-top{scroll-behavior:auto!important;overflow-anchor:none}
