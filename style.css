@@ -197,3 +197,6 @@ footer{padding-bottom:85px}
   .step h3 em{display:inline-block}
 }
 @media(max-width:360px){.hero-copy h1{letter-spacing:0;font-size:clamp(26px,8.75vw,28px)}}
+
+/* Keep selected mobile copy endings intact without reducing the text size. */
+@media(max-width:800px){.copy-phrase{display:inline-block;white-space:nowrap;max-width:100%;vertical-align:baseline}}
