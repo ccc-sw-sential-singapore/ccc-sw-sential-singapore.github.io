@@ -231,7 +231,14 @@ footer{padding-bottom:85px}
  #sim .heading,#area .heading,#home .heading{grid-template-columns:minmax(0,1.25fr) minmax(0,.68fr)}
 }
 
-/* Requested restaurant line break and conditional single-line SGAC text. */
+/* Requested restaurant line break. */
 .place-card[data-place="cc"] .place-description{white-space:pre-line}
-.sgac-fit{container-type:inline-size}
-@container (min-width:16em){.sgac-sentence{display:inline-block;white-space:nowrap}}
+
+/* Subtle champagne-yellow sparkle before the L, without moving the tab. */
+.line-contact .line-tab{position:relative}
+.line-contact .line-sparkle{position:absolute;top:-13px;left:50%;width:12px;height:12px;transform:translateX(-50%);pointer-events:none;opacity:.85;writing-mode:horizontal-tb;-webkit-text-stroke:0}
+.line-contact .line-sparkle svg{display:block;width:100%;height:100%;overflow:visible}
+@media(prefers-reduced-motion:no-preference){
+ .line-contact .line-sparkle{animation:line-sparkle-shimmer 3s ease-in-out infinite}
+ @keyframes line-sparkle-shimmer{0%,100%{opacity:.38;transform:translateX(-50%) scale(.75)}45%{opacity:1;transform:translateX(-50%) scale(1.1)}65%{opacity:.67;transform:translateX(-50%) scale(.92)}}
+}
