@@ -242,3 +242,14 @@ footer{padding-bottom:85px}
  .line-contact .line-sparkle{animation:line-sparkle-shimmer 3s ease-in-out infinite}
  @keyframes line-sparkle-shimmer{0%,100%{opacity:.38;transform:translateX(-50%) scale(.75)}45%{opacity:1;transform:translateX(-50%) scale(1.1)}65%{opacity:.67;transform:translateX(-50%) scale(.92)}}
 }
+
+/* 15 / SIGNATURE — champagne sparkle, margin TAP, then arrow nudge. */
+.line-contact .line-arrow{position:relative}
+.line-contact .line-arrow .line-tap{position:absolute;right:calc(100% + 5px);top:0;font:600 9px/1 var(--sans);letter-spacing:.12em;color:#80643f;white-space:nowrap;writing-mode:horizontal-tb;-webkit-text-stroke:0}
+.line-contact .line-arrow svg{overflow:visible;flex:none}
+@media(prefers-reduced-motion:no-preference){
+ .line-contact .line-arrow .line-tap{animation:line-signature-tap 3s ease-in-out .4s infinite both}
+ .line-contact .line-arrow svg{animation:line-signature-nudge 3s ease-in-out .65s infinite}
+ @keyframes line-signature-tap{0%,12%,90%,100%{visibility:hidden;opacity:0;transform:translateX(5px)}30%,65%{visibility:visible;opacity:1;transform:translateX(0)}}
+ @keyframes line-signature-nudge{0%,15%,66%,100%{transform:translateY(0)}33%,44%{transform:translateY(4px)}}
+}
