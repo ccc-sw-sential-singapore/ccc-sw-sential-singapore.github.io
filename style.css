@@ -153,12 +153,12 @@
 .final-note p{color:#f0eee8}
 .line-icon{width:24px;height:24px;flex:0 0 auto}
 .line-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 23px}
-.line-contact{position:fixed;right:env(safe-area-inset-right,0px);top:clamp(96px,14vh,145px);bottom:auto;transform:none;z-index:49;display:flex;align-items:center;justify-content:center;width:29px;height:96px;min-height:0;padding:0;color:var(--ink);background:transparent;border:0;border-left:1px solid #6c6358;border-radius:0;box-shadow:none;text-decoration:none;font-family:var(--serif);transition:background .2s ease}.line-contact::after{content:"";position:absolute;right:4px;top:5px;bottom:5px;width:1px;background:#b7a38b;pointer-events:none}
+.line-contact{position:fixed;right:env(safe-area-inset-right,0px);top:68px;bottom:auto;transform:none;z-index:49;display:flex;align-items:center;justify-content:center;width:29px;height:96px;min-height:0;padding:0;color:var(--ink);background:transparent;border:0;border-radius:0;box-shadow:none;text-decoration:none;font-family:var(--serif);transition:background .2s ease}.line-contact::after{content:"";position:absolute;right:4px;top:0;bottom:5px;width:1px;background:#6c6358;pointer-events:none}
 .line-contact:hover,.line-contact:focus-visible{background:transparent}.line-contact:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
 .line-contact .line-icon{width:32px;height:32px}
 #sumBar.visible~.line-contact{bottom:auto}
 footer{padding-bottom:85px}
-@media(max-width:800px){.final-note{padding:18px}.line-contact{width:24px;height:88px}footer{padding-bottom:75px}}
+@media(max-width:800px){.final-note{padding:18px}.line-contact{top:60px;width:24px;height:88px}footer{padding-bottom:75px}}
 
 /* Approved pale champagne editorial sales back and original Merlion contact artwork. */
 .pay-examples{margin-bottom:18px}
@@ -168,7 +168,7 @@ footer{padding-bottom:85px}
 .sales-back-label>b{font-size:15px;font-weight:700;letter-spacing:.01em}
 .sales-back-label>small{font-size:12px;color:var(--muted)}
 .sales-back>strong{font-size:clamp(40px,6vw,62px);font-weight:850;line-height:1;letter-spacing:-.07em;color:var(--ink);white-space:nowrap}
-.line-contact .line-tab{display:flex;align-items:center;justify-content:center;gap:10px;writing-mode:vertical-rl;transform:rotate(180deg);color:#51463b;font-family:var(--serif);font-size:15px;font-style:italic;font-weight:400;-webkit-text-stroke:.14px currentColor;letter-spacing:.05em;line-height:1;white-space:nowrap;margin-right:3px}.line-contact .line-arrow{display:flex;align-items:center;justify-content:center;width:13px;height:13px;flex:none;color:var(--accent);writing-mode:horizontal-tb;transform:rotate(180deg);-webkit-text-stroke:0}.line-contact .line-arrow svg{display:block;width:13px;height:13px;overflow:visible}
+.line-contact .line-tab{display:flex;align-items:center;justify-content:center;gap:10px;writing-mode:vertical-rl;transform:rotate(180deg);color:#51463b;font-family:var(--serif);font-size:15px;font-style:italic;font-weight:400;-webkit-text-stroke:.29px currentColor;letter-spacing:.05em;line-height:1;white-space:nowrap;margin-right:3px}.line-contact .line-arrow{display:flex;align-items:center;justify-content:center;width:13px;height:13px;flex:none;color:var(--accent);writing-mode:horizontal-tb;transform:rotate(180deg);-webkit-text-stroke:0}.line-contact .line-arrow svg{display:block;width:13px;height:13px;overflow:visible}
 @media(max-width:600px){.sales-back{margin-bottom:25px;padding:16px 0}.sales-back-label>b{font-size:14px}.sales-back-label>small{font-size:11px}.sales-back>strong{font-size:clamp(38px,11vw,56px)}}
 
 /* E8 — REVEAL × GOLD within the PASS card; E4 — SPLIT REVEAL at arrival. */
@@ -183,3 +183,17 @@ footer{padding-bottom:85px}
   .arrival.e4-run strong{animation:arrival-center-open 1.7s cubic-bezier(.2,.7,.2,1) both}
   @keyframes arrival-center-open{from{opacity:0;clip-path:inset(48% -12px 48% -12px);transform:scale(.98)}to{opacity:1;clip-path:inset(0 -12px -8px -12px);transform:scale(1)}}
 }
+
+/* Mobile editorial headlines: keep type size; allow wrapping only at meaningful phrases. */
+@media(max-width:800px){
+  .hero-bottom{display:grid;grid-template-columns:minmax(0,1fr) 79px;align-items:start;gap:10px 15px}
+  .hero-copy{display:contents}
+  .hero-copy h1{grid-column:1/-1;min-width:0;letter-spacing:.02em}
+  .hero-copy p{grid-column:1;min-width:0}
+  .hero-bottom .round-link{grid-column:2;grid-row:2;justify-self:end}
+  h1,h3,h4{text-wrap:balance;word-break:normal;line-break:strict}
+  .title-phrase{display:inline-block;white-space:nowrap;max-width:100%;vertical-align:baseline}
+  .hero-copy h1 .title-phrase{white-space:nowrap}
+  .step h3 em{display:inline-block}
+}
+@media(max-width:360px){.hero-copy h1{letter-spacing:0;font-size:clamp(26px,8.75vw,28px)}}
