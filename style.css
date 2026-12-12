@@ -230,3 +230,8 @@ footer{padding-bottom:85px}
 @media(min-width:801px){
  #sim .heading,#area .heading,#home .heading{grid-template-columns:minmax(0,1.25fr) minmax(0,.68fr)}
 }
+
+/* Requested restaurant line break and conditional single-line SGAC text. */
+.place-card[data-place="cc"] .place-description{white-space:pre-line}
+.sgac-fit{container-type:inline-size}
+@container (min-width:16em){.sgac-sentence{display:inline-block;white-space:nowrap}}
