@@ -2,7 +2,7 @@
 document.documentElement.classList.add('js');
 const $=id=>document.getElementById(id), motion=matchMedia('(prefers-reduced-motion: reduce)'), reduce=()=>motion.matches, clamp=(n,l,h)=>Math.min(h,Math.max(l,n));
 const menu=$('menu'),nav=$('nav');function setMenu(open){nav.hidden=!open;menu.setAttribute('aria-expanded',String(open));menu.querySelector('span').textContent=open?'−':'＋';}
-menu.addEventListener('click',()=>setMenu(nav.hidden));nav.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false);});document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false);});
+menu.addEventListener('click',()=>setMenu(nav.hidden));nav.addEventListener('click',e=>{if(e.target.closest('a,[data-scroll-steps]'))setMenu(false);});document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false);});
 const places=[
 {key:'side',name:'SideWay',kind:'勤務店舗 / カウンター',address:'150 Orchard Road #04-37, Orchard Plaza, Singapore 238841',text:'カウンター越しの接客とカラオケがある、アットホームな空間。',photo:'images/side-map.jpg',fallback:'images/sideway.jpg',url:'https://www.instagram.com/club_sideway_/',credit:'店舗提供写真'},
 {key:'jan',name:'Jan Jan',kind:'焼肉 / JAPANESE BBQ',address:'43 Cuppage Road, Cuppage Terrace, Singapore 229463',text:'和牛や上ロースなど、日本式の焼肉。お肉を囲んでゆっくり過ごしたい日に。',photo:'images/jan.jpg',url:'https://janjan.sg/',source:'https://eatigo.com/en/branches/3396183420593',credit:'Eatigo'},

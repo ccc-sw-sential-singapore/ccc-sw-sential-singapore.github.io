@@ -256,3 +256,8 @@ footer{padding-bottom:85px}
 
 /* No smooth scroll or scroll anchoring while a normal entry is reset. */
 html.initial-top{scroll-behavior:auto!important;overflow-anchor:none}
+
+/* Match the two interview-navigation buttons to their previous link appearance. */
+button.round-link{appearance:none;-webkit-appearance:none;background:transparent;padding:0;color:var(--ink)}
+button.round-link:hover{background:var(--ink);color:white}
+nav .steps-link{appearance:none;-webkit-appearance:none;display:block;width:100%;padding:13px 0;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:left;font-size:15px;text-decoration:none}
