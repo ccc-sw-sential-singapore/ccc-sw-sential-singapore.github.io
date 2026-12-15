@@ -274,18 +274,22 @@ nav .steps-link{appearance:none;-webkit-appearance:none;display:block;width:100%
  .end-inner>h3{font-size:clamp(22px,6.9vw,25px)}
 }
 
-/* Quiet champagne-gold falling light, confined to the gap below the title. */
+/* Champagne-gold stardust below the final title, with a clearer luminous center. */
 .end-inner>h2{position:relative}
-.closing-sparkles{position:absolute;top:calc(100% + 2px);left:50%;transform:translateX(-50%);width:min(78%,640px);height:25px;overflow:hidden;pointer-events:none;z-index:0;user-select:none}
-.closing-sparkles>span{position:absolute;left:var(--x);top:0;width:var(--s);height:var(--s);border-radius:50%;background:#e9d8b6;box-shadow:0 0 5px #ead7af77;opacity:0}
-.closing-sparkles>span.spark-star{border-radius:0;background:#f0e0bf;clip-path:polygon(50% 0,62% 37%,100% 50%,62% 63%,50% 100%,38% 63%,0 50%,38% 37%);box-shadow:none}
+.closing-sparkles{position:absolute;top:calc(100% + 2px);left:50%;transform:translateX(-50%);width:min(86%,680px);height:26px;overflow:hidden;pointer-events:none;z-index:0;user-select:none}
+.closing-sparkles>span{position:absolute;left:var(--x);top:0;width:calc(var(--s)*1.65);height:calc(var(--s)*1.65);border-radius:50%;background:#f5e7c8;box-shadow:0 0 7px #efd6a2ad;opacity:0}
+.closing-sparkles>span.spark-star{border-radius:0;background:#fff0ca;clip-path:polygon(50% 0,65% 35%,100% 50%,65% 65%,50% 100%,35% 65%,0 50%,35% 35%);box-shadow:none}
 @media(prefers-reduced-motion:no-preference){
- .end-inner.seen .closing-sparkles>span{animation:closing-light-fall var(--t) ease-in-out var(--d) infinite}
+ .closing-sparkles>span{animation:closing-light-fall var(--t) ease-in-out var(--d) infinite}
  @keyframes closing-light-fall{
-  0%,100%{opacity:0;transform:translate3d(0,-4px,0) scale(.55)}
-  18%{opacity:.58}
-  48%{opacity:.78;transform:translate3d(calc(var(--drift)*.5),8px,0) scale(1)}
-  83%{opacity:0;transform:translate3d(var(--drift),24px,0) scale(.55)}
+  0%{opacity:0;transform:translate3d(0,-5px,0) scale(.7)}
+  14%{opacity:.84}
+  40%{opacity:1;transform:translate3d(calc(var(--drift)*.5),6px,0) scale(1)}
+  67%{opacity:.88;transform:translate3d(calc(var(--drift)*.8),14px,0) scale(.86)}
+  100%{opacity:0;transform:translate3d(var(--drift),24px,0) scale(.65)}
  }
 }
-@media(prefers-reduced-motion:reduce){.closing-sparkles{display:none}}
+@media(prefers-reduced-motion:reduce){
+ .closing-sparkles>span{opacity:.62;transform:translateY(8px) scale(.82)}
+ .closing-sparkles>span:nth-child(even){opacity:.45;transform:translateY(15px) scale(.7)}
+}
