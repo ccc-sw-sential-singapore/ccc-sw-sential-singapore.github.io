@@ -261,3 +261,15 @@ html.initial-top{scroll-behavior:auto!important;overflow-anchor:none}
 button.round-link{appearance:none;-webkit-appearance:none;background:transparent;padding:0;color:var(--ink)}
 button.round-link:hover{background:var(--ink);color:white}
 nav .steps-link{appearance:none;-webkit-appearance:none;display:block;width:100%;padding:13px 0;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:left;font-size:15px;text-decoration:none}
+
+/* Center only the closing editorial headings and message, not the cards or notice. */
+.end-inner{margin-inline:auto}
+.end-inner>.eyebrow,.end-inner>h2,.end-inner>h3,
+.weekend>.eyebrow,.weekend>h3{text-align:center}
+.end .closing-copy{margin-inline:auto;text-align:center;max-width:620px;line-height:1.9;word-break:normal;line-break:strict;text-wrap:balance}
+.end .closing-phrase{display:inline-block;white-space:nowrap;max-width:100%;vertical-align:baseline}
+.end-inner>h2{container-type:inline-size}
+.end-inner>h2>i{white-space:nowrap;font-size:min(1em,14.7cqw)}
+@media(max-width:360px){
+ .end-inner>h3{font-size:clamp(22px,6.9vw,25px)}
+}
