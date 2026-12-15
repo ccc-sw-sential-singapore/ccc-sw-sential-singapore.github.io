@@ -280,8 +280,8 @@ nav .steps-link{appearance:none;-webkit-appearance:none;display:block;width:100%
 .closing-sparkles{position:absolute;top:-28px;bottom:-14px;left:0;right:0;overflow:hidden;pointer-events:none;z-index:0;user-select:none}
 .spark-path{position:absolute;left:var(--x);top:0;width:0;height:100%;opacity:0;--sway:var(--drift)}
 .spark-path.path-short{height:26px}
-.spark-path::before{content:"";position:absolute;top:0;left:0;transform:translateX(-50%);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,#fff5dc 0%,#edddbb 30%,#e6d3aa88 56%,#e6d3aa00 100%);box-shadow:0 0 5px #f0dfbf35}
-.spark-path.spark-star::before{border-radius:0;clip-path:polygon(50% 0,60% 38%,100% 50%,60% 62%,50% 100%,40% 62%,0 50%,40% 38%);background:#f8e9cc;box-shadow:none}
+.spark-path::before{content:"";position:absolute;top:0;left:0;transform:translateX(-50%);width:calc(var(--s)*1.15);height:calc(var(--s)*1.65);border-radius:50%;background:radial-gradient(ellipse at center,#fff5dc 0%,#edddbb 30%,#e6d3aa88 56%,#e6d3aa00 100%);box-shadow:0 0 5px #f0dfbf35}
+.spark-path.spark-star::before{width:calc(var(--s)*1.2);height:calc(var(--s)*1.85);border-radius:0;clip-path:polygon(50% 0,61% 41%,100% 50%,61% 59%,50% 100%,39% 59%,0 50%,39% 41%);background:#f8e9cc;box-shadow:none}
 @media(max-width:800px){
  .closing-sparkles{left:-12px;right:-12px}
  .spark-path{left:var(--mx);--sway:var(--mdrift)}
